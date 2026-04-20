@@ -2,107 +2,202 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Windows 12 Web OS - Core 1.0</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Windows 12 Web OS</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="boot-screen" class="screen">
-        <div class="bios-text">Iniciando BIOS...<br>Carregando VFS... OK<br>Inicializando Kernel JS...</div>
+    <!-- BOOT SCREEN -->
+    <div id="boot-screen" class="screen active">
+        <div class="bios-text"></div>
         <div class="logo-container">
-            <div class="win-logo"></div>
-            <div class="spinner"></div>
+            <div class="windows-logo"></div>
+            <h1>Windows 12</h1>
+        </div>
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Inicializando...</div>
+    </div>
+
+    <!-- LOCK SCREEN -->
+    <div id="lock-screen" class="screen">
+        <div class="lock-clock">
+            <div id="lock-time"></div>
+            <div id="lock-date"></div>
+        </div>
+        <div class="unlock-slider">
+            <div class="slider-track">
+                <div class="slider-handle">Deslize para desbloquear</div>
+            </div>
         </div>
     </div>
 
-    <div id="lock-screen" class="screen hidden">
-        <h1 id="lock-time">12:00</h1>
-        <p id="lock-date">Segunda-feira, 1 Janeiro</p>
-        <div class="login-box">
-            <div class="avatar"></div>
-            <h3>Administrador</h3>
-            <input type="password" id="pin-input" placeholder="PIN (1234)" autocomplete="off">
-            <button id="login-btn">→</button>
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="login-container">
+            <div class="user-avatar">
+                <img src="" alt="User" id="login-avatar">
+            </div>
+            <h2 id="login-username">Usuário</h2>
+            <input type="password" id="login-pin" placeholder="PIN" maxlength="6">
+            <button id="login-submit">Entrar</button>
         </div>
     </div>
 
-    <div id="desktop" class="screen hidden">
+    <!-- DESKTOP ENVIRONMENT -->
+    <div id="desktop-env" class="screen">
+        <!-- TOP BAR -->
         <div id="top-bar">
             <div class="top-left">
-                <span id="weather-widget">☁️ 24°C São Paulo</span>
+                <button id="start-button" class="top-btn">
+                    <div class="windows-icon"></div>
+                </button>
+                <div id="search-widget" class="widget">
+                    <input type="text" placeholder="Pesquisar..." id="global-search">
+                </div>
             </div>
             <div class="top-center">
-                <div class="global-search"><input type="text" placeholder="Pesquisar no Windows..."></div>
+                <div id="weather-widget" class="widget">
+                    <span id="weather-icon">☀️</span>
+                    <span id="weather-temp">24°C</span>
+                    <span id="weather-desc">Ensolarado</span>
+                </div>
             </div>
             <div class="top-right">
-                <span id="net-battery">📶 100% 🔋</span>
-                <span id="top-time">12:00</span>
-                <button id="notif-toggle">🔔</button>
+                <div id="system-tray">
+                    <span id="network-status" class="tray-icon">📶</span>
+                    <span id="battery-status" class="tray-icon">🔋</span>
+                    <span id="volume-icon" class="tray-icon">🔊</span>
+                </div>
+                <div id="clock-widget" class="widget">
+                    <span id="taskbar-time"></span>
+                    <span id="taskbar-date"></span>
+                </div>
+                <button id="notification-center-btn" class="top-btn">🔔</button>
+                <button id="action-center-btn" class="top-btn">⚡</button>
             </div>
         </div>
 
-        <div id="desktop-icons">
-            <div class="desktop-icon" data-app="explorer">📁<br>Arquivos</div>
-            <div class="desktop-icon" data-app="terminal">💻<br>Terminal</div>
-            <div class="desktop-icon" data-app="edge">🌐<br>Edge</div>
-            <div class="desktop-icon" data-app="notepad">📝<br>Notepad++</div>
-            <div class="desktop-icon" data-app="paint">🎨<br>Paint Pro</div>
-            <div class="desktop-icon" data-app="settings">⚙️<br>Settings</div>
+        <!-- DESKTOP AREA -->
+        <div id="desktop-area">
+            <div id="desktop-icons"></div>
+            <div id="windows-container"></div>
         </div>
 
-        <div id="window-container"></div>
-
-        <div id="start-menu" class="hidden">
-            <div class="start-search"><input type="text" placeholder="Buscar apps e arquivos..."></div>
-            <div class="start-grid">
-                <div class="app-btn" data-app="explorer">📁 Arquivos</div>
-                <div class="app-btn" data-app="terminal">💻 Terminal</div>
-                <div class="app-btn" data-app="settings">⚙️ Configurações</div>
-                <div class="app-btn" data-app="paint">🎨 Paint</div>
+        <!-- START MENU -->
+        <div id="start-menu" class="panel hidden">
+            <div class="start-header">
+                <input type="text" placeholder="Buscar apps, arquivos e web..." id="start-search">
+            </div>
+            <div class="start-content">
+                <div class="start-section">
+                    <h3>Fixados</h3>
+                    <div id="pinned-apps" class="apps-grid"></div>
+                </div>
+                <div class="start-section">
+                    <h3>Recomendados</h3>
+                    <div id="recommended-files" class="files-list"></div>
+                </div>
+                <div class="start-section">
+                    <h3>Todos os Apps</h3>
+                    <div id="all-apps" class="apps-list"></div>
+                </div>
             </div>
             <div class="start-footer">
-                <div class="user-info">Administrador</div>
-                <button id="shutdown-btn">⏻</button>
+                <div class="user-info">
+                    <img src="" alt="User" id="start-avatar">
+                    <span id="start-username">Usuário</span>
+                </div>
+                <div class="power-options">
+                    <button id="shutdown-btn" title="Desligar">⏻</button>
+                    <button id="restart-btn" title="Reiniciar">🔄</button>
+                </div>
             </div>
         </div>
 
-        <div id="action-center" class="hidden">
+        <!-- ACTION CENTER -->
+        <div id="action-center" class="panel hidden">
             <div class="quick-actions">
-                <button class="qa-btn active">📶 Wi-Fi</button>
-                <button class="qa-btn">🦷 Bluetooth</button>
-                <button class="qa-btn">✈️ Avião</button>
-                <button class="qa-btn" id="theme-toggle">🌙 Tema Escuro</button>
+                <button class="action-toggle" data-action="wifi" title="Wi-Fi">📶</button>
+                <button class="action-toggle" data-action="bluetooth" title="Bluetooth">🦷</button>
+                <button class="action-toggle" data-action="airplane" title="Modo Avião">✈️</button>
+                <button class="action-toggle" data-action="dnd" title="Não Perturbe">🌙</button>
+                <button class="action-toggle" data-action="flashlight" title="Lanterna">🔦</button>
+                <button class="action-toggle" data-action="record" title="Gravar Tela">🔴</button>
             </div>
-            <div class="sliders">
-                <label>Brilho</label>
-                <input type="range" id="brightness-slider" min="50" max="100" value="100">
+            <div class="sliders-section">
+                <div class="slider-group">
+                    <label>Brilho</label>
+                    <input type="range" id="brightness-slider" min="0" max="100" value="100">
+                </div>
+                <div class="slider-group">
+                    <label>Volume</label>
+                    <input type="range" id="volume-slider" min="0" max="100" value="80">
+                </div>
             </div>
-            <div class="notifications-list">
-                <h4>Notificações</h4>
-                <div id="notif-container"></div>
+            <div class="notifications-panel">
+                <h3>Notificações</h3>
+                <div id="notifications-list"></div>
+                <button id="clear-notifications">Limpar Tudo</button>
             </div>
         </div>
 
-        <div id="copilot-panel" class="hidden">
-            <div class="copilot-header">🤖 Copilot AI</div>
-            <div class="copilot-chat" id="copilot-chat"></div>
-            <input type="text" id="copilot-input" placeholder="Pergunte algo...">
-        </div>
-
+        <!-- TASKBAR -->
         <div id="taskbar">
-            <div class="taskbar-center" id="taskbar-apps">
-                <button id="start-btn" class="tb-icon">🪟</button>
-                <button id="copilot-btn" class="tb-icon">🤖</button>
+            <div id="taskbar-icons"></div>
+            <div id="taskbar-center"></div>
+            <div id="taskbar-right">
+                <button id="show-desktop-btn" title="Mostrar Área de Trabalho">▯</button>
+            </div>
+        </div>
+
+        <!-- CONTEXT MENU -->
+        <div id="context-menu" class="context-menu hidden">
+            <div class="context-items"></div>
+        </div>
+
+        <!-- NOTIFICATION TOAST CONTAINER -->
+        <div id="toast-container"></div>
+
+        <!-- TASK VIEW -->
+        <div id="task-view" class="overlay hidden">
+            <div id="virtual-desktops"></div>
+            <div id="task-view-windows"></div>
+        </div>
+
+        <!-- ALT TAB SWITCHER -->
+        <div id="alt-tab-switcher" class="overlay hidden">
+            <div id="alt-tab-windows"></div>
+        </div>
+
+        <!-- RUN DIALOG -->
+        <div id="run-dialog" class="modal hidden">
+            <div class="modal-content">
+                <h3>Executar</h3>
+                <input type="text" id="run-input" placeholder="Digite o nome do programa...">
+                <div class="modal-buttons">
+                    <button id="run-ok">OK</button>
+                    <button id="run-cancel">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COPILOT AI -->
+        <div id="copilot-panel" class="panel hidden">
+            <div class="copilot-header">
+                <h3>Copilot</h3>
+                <button id="close-copilot">×</button>
+            </div>
+            <div id="copilot-chat"></div>
+            <div class="copilot-input">
+                <input type="text" id="copilot-message" placeholder="Pergunte algo...">
+                <button id="copilot-send">➤</button>
             </div>
         </div>
     </div>
 
-    <div id="context-menu" class="hidden">
-        <ul>
-            <li id="cm-refresh">Atualizar</li>
-            <li id="cm-newfolder">Nova Pasta</li>
-            <li id="cm-personalize">Personalizar</li>
-        </ul>
+    <!-- SHUTDOWN SCREEN -->
+    <div id="shutdown-screen" class="screen hidden">
+        <div class="shutdown-message">Desligando...</div>
     </div>
 
     <script src="script.js" type="module"></script>
