@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 12 Web OS - Core 1.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="boot-screen" class="screen">
+        <div class="bios-text">Iniciando BIOS...<br>Carregando VFS... OK<br>Inicializando Kernel JS...</div>
+        <div class="logo-container">
+            <div class="win-logo"></div>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <div id="lock-screen" class="screen hidden">
+        <h1 id="lock-time">12:00</h1>
+        <p id="lock-date">Segunda-feira, 1 Janeiro</p>
+        <div class="login-box">
+            <div class="avatar"></div>
+            <h3>Administrador</h3>
+            <input type="password" id="pin-input" placeholder="PIN (1234)" autocomplete="off">
+            <button id="login-btn">→</button>
+        </div>
+    </div>
+
+    <div id="desktop" class="screen hidden">
+        <div id="top-bar">
+            <div class="top-left">
+                <span id="weather-widget">☁️ 24°C São Paulo</span>
+            </div>
+            <div class="top-center">
+                <div class="global-search"><input type="text" placeholder="Pesquisar no Windows..."></div>
+            </div>
+            <div class="top-right">
+                <span id="net-battery">📶 100% 🔋</span>
+                <span id="top-time">12:00</span>
+                <button id="notif-toggle">🔔</button>
+            </div>
+        </div>
+
+        <div id="desktop-icons">
+            <div class="desktop-icon" data-app="explorer">📁<br>Arquivos</div>
+            <div class="desktop-icon" data-app="terminal">💻<br>Terminal</div>
+            <div class="desktop-icon" data-app="edge">🌐<br>Edge</div>
+            <div class="desktop-icon" data-app="notepad">📝<br>Notepad++</div>
+            <div class="desktop-icon" data-app="paint">🎨<br>Paint Pro</div>
+            <div class="desktop-icon" data-app="settings">⚙️<br>Settings</div>
+        </div>
+
+        <div id="window-container"></div>
+
+        <div id="start-menu" class="hidden">
+            <div class="start-search"><input type="text" placeholder="Buscar apps e arquivos..."></div>
+            <div class="start-grid">
+                <div class="app-btn" data-app="explorer">📁 Arquivos</div>
+                <div class="app-btn" data-app="terminal">💻 Terminal</div>
+                <div class="app-btn" data-app="settings">⚙️ Configurações</div>
+                <div class="app-btn" data-app="paint">🎨 Paint</div>
+            </div>
+            <div class="start-footer">
+                <div class="user-info">Administrador</div>
+                <button id="shutdown-btn">⏻</button>
+            </div>
+        </div>
+
+        <div id="action-center" class="hidden">
+            <div class="quick-actions">
+                <button class="qa-btn active">📶 Wi-Fi</button>
+                <button class="qa-btn">🦷 Bluetooth</button>
+                <button class="qa-btn">✈️ Avião</button>
+                <button class="qa-btn" id="theme-toggle">🌙 Tema Escuro</button>
+            </div>
+            <div class="sliders">
+                <label>Brilho</label>
+                <input type="range" id="brightness-slider" min="50" max="100" value="100">
+            </div>
+            <div class="notifications-list">
+                <h4>Notificações</h4>
+                <div id="notif-container"></div>
+            </div>
+        </div>
+
+        <div id="copilot-panel" class="hidden">
+            <div class="copilot-header">🤖 Copilot AI</div>
+            <div class="copilot-chat" id="copilot-chat"></div>
+            <input type="text" id="copilot-input" placeholder="Pergunte algo...">
+        </div>
+
+        <div id="taskbar">
+            <div class="taskbar-center" id="taskbar-apps">
+                <button id="start-btn" class="tb-icon">🪟</button>
+                <button id="copilot-btn" class="tb-icon">🤖</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="context-menu" class="hidden">
+        <ul>
+            <li id="cm-refresh">Atualizar</li>
+            <li id="cm-newfolder">Nova Pasta</li>
+            <li id="cm-personalize">Personalizar</li>
+        </ul>
+    </div>
+
+    <script src="script.js" type="module"></script>
+</body>
+</html>
